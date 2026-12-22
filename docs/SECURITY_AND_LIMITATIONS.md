@@ -1,0 +1,13 @@
+# Security and release checklist
+- Set a unique random JWT secret (32+ bytes) in deployment environment.
+- Use HTTPS, strict CORS origins, managed MongoDB, backups, monitoring and secret manager.
+- Add rate limiting, email verification, password reset, MFA for admins, request-size limits and structured security logging before public launch.
+- Review all authorization rules and add integration tests with isolated test database.
+- Reservations use an atomic inventory decrement; add transaction/compensation logic for high-volume multi-document workflows.
+- `CORS_ORIGINS=*` is for local development only. Restrict it to exact trusted origins in production.
+- Add idempotency keys and payment provider integration only if payments are in scope.
+- Restaurant analytics intentionally do not reveal individual student data.
+- Campus demand threshold is 5 distinct students; consider complementary suppression and query-rate controls to prevent inference across overlapping queries before large-scale deployment.
+- Forecast endpoint is a baseline over intention counts, not a trained ML model.
+- No Swiggy integration is claimed. Implement only with authorized official API/MCP access.
+- No waste-reduction metric is claimed until prepared and sold quantities are recorded.
